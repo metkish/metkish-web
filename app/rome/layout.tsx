@@ -35,15 +35,20 @@ export const metadata: Metadata = {
 };
 
 // BlogPosting structured data -- only verified, already-published facts
-// (title, description, canonical URL, OG image, the Metkish site/brand
-// identity as the Organization author/publisher). No publication date is
-// included: the exact date this page was first published isn't tracked
-// anywhere, and the trip's own month/year (October 2026) is a different
-// fact from that, so it's deliberately left out rather than guessed.
+// (title, description, canonical URL, OG image, the author -- Metka
+// Kuzmic, referenced by @id, see app/layout.tsx's PERSON_JSON_LD -- and
+// the Metkish Organization as publisher, also referenced by @id).
+// datePublished/dateModified are verified from this page's actual first
+// production deployment and most recent confirmed reader-facing content
+// change (git history, main branch, first-parent -- see the GEO
+// follow-up report for method and evidence) -- never guessed, and never
+// set from a styling/technical/deploy-only commit.
 const ROME_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Rome',
+  datePublished: '2026-11-09',
+  dateModified: '2026-11-10',
   description:
     'Italy · October 2026 — three days exploring Rome, from the Pantheon and Colosseum to the Vatican and an audience with the Pope.',
   image: ['https://www.metkish.com/og/og-rome.jpg'],
@@ -51,8 +56,9 @@ const ROME_JSON_LD = {
     '@type': 'WebPage',
     '@id': 'https://www.metkish.com/rome',
   },
-  author: { '@type': 'Organization', name: 'Metkish' },
+  author: { '@id': 'https://www.metkish.com/#metka-kuzmic', name: 'Metka Kuzmič' },
   publisher: {
+    '@id': 'https://www.metkish.com/#organization',
     '@type': 'Organization',
     name: 'Metkish',
     logo: {

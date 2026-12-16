@@ -165,11 +165,11 @@ export default function Home() {
           the story behind the journeys
         </p>
         <p className='max-w-2xl text-center text-base font-[family-name:var(--font-poppins)] text-black/80 dark:text-white/80'>
-          I&apos;m Metka, the planner behind our family travels. I love
-          figuring out where to go, where to stay and how to make a trip
-          work for us — then leaving enough room to simply enjoy it. Here I
-          share what worked, what didn&apos;t, and what I&apos;d do
-          differently next time.
+          I&apos;m Metka Kuzmič, the founder and planner behind Metkish. I
+          love planning independent trips, finding the right accommodation
+          and figuring out how to make travelling comfortable and
+          enjoyable. Here I share real journeys, actual costs, what worked,
+          what didn&apos;t and what I&apos;d do differently next time.
         </p>
         <Link
           href='/about'

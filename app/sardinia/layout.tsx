@@ -53,22 +53,26 @@ export const metadata: Metadata = {
 // BlogPosting structured data -- same pattern as
 // app/tenerife/layout.tsx's TENERIFE_JSON_LD: only verified,
 // already-published facts (title, description, canonical URL, OG image,
-// the Metkish site/brand identity as the Organization author/publisher).
-// No publication date is included: it isn't tracked anywhere, and the
+// the author -- Metka Kuzmic, referenced by @id, see app/layout.tsx's
+// PERSON_JSON_LD -- and the Metkish Organization as publisher, also
+// referenced by @id). No publication date is included: it isn't tracked anywhere, and the
 // trip's own month/year is a different fact from that, so it's
 // deliberately left out rather than guessed.
 const SARDINIA_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: 'Sardinia',
+  datePublished: '2026-11-18',
+  dateModified: '2026-11-19',
   description: DESCRIPTION,
   image: ['https://www.metkish.com/og/og-sardinia.jpg'],
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': URL,
   },
-  author: { '@type': 'Organization', name: 'Metkish' },
+  author: { '@id': 'https://www.metkish.com/#metka-kuzmic', name: 'Metka Kuzmič' },
   publisher: {
+    '@id': 'https://www.metkish.com/#organization',
     '@type': 'Organization',
     name: 'Metkish',
     logo: {

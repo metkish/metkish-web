@@ -6,14 +6,14 @@ import type { ReactNode } from 'react';
 export const metadata: Metadata = {
   title: 'About — Metkish',
   description:
-    'The story behind Metkish — how a missed flight to a Barcelona match turned into a family travel journal. Travel · memories · places worth remembering.',
+    'Meet Metka Kuzmič, the founder of Metkish, and discover the story behind her passion for independent travel, practical planning and comfort-first journeys.',
   alternates: {
     canonical: 'https://www.metkish.com/about',
   },
   openGraph: {
     title: 'About — Metkish',
     description:
-      'The story behind Metkish — how a missed flight to a Barcelona match turned into a family travel journal. Travel · memories · places worth remembering.',
+      'Meet Metka Kuzmič, the founder of Metkish, and discover the story behind her passion for independent travel, practical planning and comfort-first journeys.',
     url: 'https://www.metkish.com/about',
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About — Metkish',
     description:
-      'The story behind Metkish — how a missed flight to a Barcelona match turned into a family travel journal. Travel · memories · places worth remembering.',
+      'Meet Metka Kuzmič, the founder of Metkish, and discover the story behind her passion for independent travel, practical planning and comfort-first journeys.',
     images: ['/og/og-home.jpg'],
   },
 };

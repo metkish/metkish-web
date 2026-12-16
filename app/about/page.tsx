@@ -89,8 +89,10 @@ export default function AboutPage() {
             Behind the journeys.
           </h1>
           <p className='mt-6 max-w-xl text-base md:text-lg font-[family-name:var(--font-poppins)] text-black/80 dark:text-white/80'>
-            We are a family of four. I just happen to be the one planning
-            where we go next.
+            I&apos;m Metka Kuzmič, the founder of Metkish. Whether I&apos;m
+            travelling with my family, friends or as part of a larger
+            group, planning and researching the journey is something I
+            genuinely enjoy.
           </p>
         </Reveal>
 
@@ -143,10 +145,11 @@ export default function AboutPage() {
           <div className='mt-6 max-w-xl mx-auto'>
             <Paragraphs
               items={[
-                "Later that year, a group trip we'd booked to Paris and London was cancelled because too few people had signed up. So I decided to organise everything myself.",
+                'Later that year, we had booked a trip to Paris and London through a travel agency. When the agency cancelled the trip due to insufficient bookings, I decided to organise everything myself.',
                 'It worked — mostly. Our London accommodation turned out to be a basement apartment that felt more like a bunker, and I barely slept.',
-                'A few years later I planned our first bigger family journey to the Seychelles entirely on my own.',
-                'I eventually realised I genuinely enjoy the part many people would rather skip: researching destinations, comparing flights, finding the right accommodation and figuring out how everything fits together.',
+                'A few years later, I planned our first bigger family journey to the Seychelles entirely on my own.',
+                'Over the years, planning became a natural part of travelling for me, whether with family or friends.',
+                'I genuinely enjoy the part many people would rather skip: researching destinations, comparing flights, finding the right accommodation and figuring out how everything fits together.',
               ]}
             />
           </div>
@@ -180,17 +183,16 @@ export default function AboutPage() {
           <div className='mt-6 max-w-xl mx-auto'>
             <Paragraphs
               items={[
-                "We don't travel as cheaply as possible, and we don't travel luxuriously either.",
-                'We look for comfortable, clean places in good locations.',
-                "Over the years, small experiences changed the way I plan. There was the shuttle to a remote airport car park with two tired little children, the taxi that took more than an hour to arrive after a late-night flight, and the transport option that sounded easy online but wasn't nearly as practical with children and luggage.",
-                'Now I prefer to spend a little more where it genuinely makes travelling easier — not for luxury, but to avoid unnecessary stress.',
+                'When planning a trip, I prioritise comfort and convenience. Clean accommodation in a good location, convenient flights and reliable transport are worth paying more for.',
+                'Over the years, experiences with remote airport car parks, long waits for taxis and impractical transport options have changed the way I plan.',
+                "I share actual travel costs on Metkish to give you a realistic idea of what a trip costs and help you decide where it's worth spending more.",
               ]}
             />
           </div>
         </Reveal>
         <Reveal delay={0.1} className='mt-6 md:mt-8'>
           <Statement className='text-2xl md:text-3xl max-w-2xl mx-auto'>
-            For us, comfort isn&apos;t about luxury. It&apos;s about removing
+            Comfort isn&apos;t about luxury. It&apos;s about removing
             unnecessary stress.
           </Statement>
         </Reveal>
@@ -267,13 +269,13 @@ export default function AboutPage() {
               </span>
             </div>
             <div className='w-full md:flex-1'>
-              <ChapterHeading>Football often comes with us</ChapterHeading>
+              <ChapterHeading>Sometimes the experience is the destination</ChapterHeading>
               <div className='mt-6'>
                 <Paragraphs
                   items={[
-                    'We are a football-loving family, so matches and stadiums have a habit of finding their way into our travels.',
-                    "Sometimes football is part of the trip. Sometimes it's the reason for the trip in the first place.",
-                    "Either way, our journeys aren't only about seeing famous places. They're about the things we enjoy experiencing together.",
+                    'Football matches, concerts and special events often find their way into my travel plans.',
+                    "Sometimes they're part of the trip. Sometimes they're the reason for the trip in the first place.",
+                    "Travelling isn't always about seeing famous places. Sometimes it's about being somewhere for a moment you've been looking forward to for months.",
                   ]}
                 />
               </div>
@@ -312,22 +314,22 @@ export default function AboutPage() {
       {/* Why this site exists — closing section */}
       <section className='px-6 md:px-12 pt-10 pb-12 md:pt-12 md:pb-[70px]'>
         <Reveal className='max-w-2xl mx-auto text-center'>
-          <ChapterHeading>Why this site exists</ChapterHeading>
+          <ChapterHeading>Why Metkish exists</ChapterHeading>
           <div className='mt-6 max-w-xl mx-auto'>
             <Paragraphs
               items={[
-                "This isn't a collection of perfect trips.",
-                "Some places amazed us. Others didn't. We've stayed somewhere we loved and somewhere that looked much better online. We've made plans that worked perfectly and others that didn't work at all.",
-                'Those are the experiences I want to share.',
-                "Not to tell you how you should travel, but to show you how we did it — what worked for us, what didn't, what I would do differently and what I'd happily do all over again.",
-                'Because every family travels differently.',
+                "Metkish isn't a collection of perfect trips.",
+                "It's a growing collection of real journeys, actual travel costs, practical guides and firsthand experiences.",
+                "Some places amazed us. Others didn't. Some plans worked perfectly, while others taught me valuable lessons.",
+                "I share these experiences to make independent travel easier for others — whether you're travelling as a couple, with family, friends or a group.",
+                'Not to tell you how you should travel, but to help you make better-informed decisions and find your own way of travelling.',
               ]}
             />
           </div>
         </Reveal>
         <Reveal delay={0.1} className='mt-6 md:mt-8'>
           <Statement className='text-2xl md:text-3xl max-w-2xl mx-auto'>
-            This is simply how we found our way of travelling.
+            Real travel. Real experiences. Comfort first.
           </Statement>
         </Reveal>
       </section>

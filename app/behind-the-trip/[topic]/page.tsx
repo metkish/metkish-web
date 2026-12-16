@@ -204,11 +204,24 @@ function buildGuideJsonLd({
   description,
   url,
   image,
+  datePublished,
+  dateModified,
 }: {
   headline: string;
   description: string;
   url: string;
   image: string;
+  // ISO 8601 (date-only). Verified from this guide's actual first
+  // production deployment (git history, main branch, first-parent --
+  // not just the first commit, which can predate real public
+  // availability if work happened on a branch first) -- see the GEO
+  // follow-up report for the verification method and evidence per guide.
+  // datePublished is always a verified fact by the time this is called.
+  // dateModified is omitted entirely (not passed) for a guide with no
+  // verified reader-facing change after publication -- never invented,
+  // and never set from a styling/technical/deploy-only commit.
+  datePublished: string;
+  dateModified?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -216,9 +229,12 @@ function buildGuideJsonLd({
     headline,
     description,
     image: [image],
+    datePublished,
+    ...(dateModified ? { dateModified } : {}),
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    author: { '@type': 'Organization', name: 'Metkish' },
+    author: { '@id': 'https://www.metkish.com/#metka-kuzmic', name: 'Metka Kuzmič' },
     publisher: {
+      '@id': 'https://www.metkish.com/#organization',
       '@type': 'Organization',
       name: 'Metkish',
       logo: {
@@ -234,6 +250,8 @@ function GuideJsonLd(props: {
   description: string;
   url: string;
   image: string;
+  datePublished: string;
+  dateModified?: string;
 }) {
   return (
     <script
@@ -266,6 +284,8 @@ export default async function BehindTheTripTopicPage({
           description='Our real experience buying four El Clásico tickets as FC Barcelona members. Membership fees, presale problems, ticket prices and practical tips.'
           url='https://www.metkish.com/behind-the-trip/el-clasico-tickets'
           image='https://www.metkish.com/og/og-home.jpg'
+          datePublished='2026-11-02'
+          dateModified='2026-11-04'
         />
         <ElClasicoTicketsArticle />
       </>
@@ -283,6 +303,7 @@ export default async function BehindTheTripTopicPage({
           description="How I actually pick a hotel: Booking.com filters, guest-rating thresholds, how I read reviews, and the location trade-offs behind our family's real stays."
           url='https://www.metkish.com/behind-the-trip/hotels'
           image='https://www.metkish.com/og/og-home.jpg'
+          datePublished='2026-11-04'
         />
         <HotelsArticle />
       </>
@@ -300,6 +321,8 @@ export default async function BehindTheTripTopicPage({
           description="How I compare routes, times and prices — and why the cheapest flight isn't always my choice."
           url='https://www.metkish.com/behind-the-trip/flights'
           image='https://www.metkish.com/og/og-home.jpg'
+          datePublished='2026-11-05'
+          dateModified='2026-11-05'
         />
         <FlightsArticle />
       </>
@@ -318,6 +341,8 @@ export default async function BehindTheTripTopicPage({
           description='How AI helped us discover great restaurants in Barcelona, from a brunch spot to a hidden tapas bar — and the one thing we always check before going.'
           url='https://www.metkish.com/behind-the-trip/how-we-find-restaurants'
           image='https://www.metkish.com/og/og-home.jpg'
+          datePublished='2026-11-04'
+          dateModified='2026-11-05'
         />
         <HowWeFindRestaurantsArticle />
       </>

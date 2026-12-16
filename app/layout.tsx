@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { INSTAGRAM_URL, PINTEREST_URL } from "@/lib/social-links";
 import "./globals.css";
 
 // Self-hosted, local copies of the same four Google Fonts (Poppins,
@@ -83,14 +84,14 @@ const caveat = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.metkish.com"),
-  title: "Metkish — Honest Family Travel Stories & Real Trip Costs",
-  description: "Honest, practical travel stories from a family of four — real costs, real itineraries, and places worth remembering.",
+  title: "Metkish — Independent Travel, Real Costs & Practical Guides",
+  description: "Honest travel stories, actual trip costs and practical guides based on firsthand experiences. Independent travel with a comfort-first approach.",
   alternates: {
     canonical: "https://www.metkish.com/",
   },
   openGraph: {
-    title: "Metkish — Honest Family Travel Stories & Real Trip Costs",
-    description: "Honest, practical travel stories from a family of four — real costs, real itineraries, and places worth remembering.",
+    title: "Metkish — Independent Travel, Real Costs & Practical Guides",
+    description: "Honest travel stories, actual trip costs and practical guides based on firsthand experiences. Independent travel with a comfort-first approach.",
     url: "https://www.metkish.com/",
     siteName: "Metkish",
     images: [
@@ -112,8 +113,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Metkish — Honest Family Travel Stories & Real Trip Costs",
-    description: "Honest, practical travel stories from a family of four — real costs, real itineraries, and places worth remembering.",
+    title: "Metkish — Independent Travel, Real Costs & Practical Guides",
+    description: "Honest travel stories, actual trip costs and practical guides based on firsthand experiences. Independent travel with a comfort-first approach.",
     images: ["/og/og-home.jpg"],
   },
   icons: {
@@ -124,6 +125,87 @@ export const metadata: Metadata = {
   },
 };
 
+// Site-wide Organization + WebSite + Person structured data (JSON-LD).
+//
+// Added so AI search/answer engines and traditional search engines have a
+// machine-readable identity for the site itself, not just for individual
+// destination/guide pages (which carry their own BlogPosting JSON-LD --
+// see e.g. app/tenerife/layout.tsx, whose `author` now references the
+// Person entity below by @id instead of repeating the Organization).
+//
+// Updated per the approved brand repositioning (no longer "family
+// travel" exclusively -- independent travel, real costs, practical
+// planning, comfort-first). Every value is either the approved copy
+// given for this update, or a fact already published elsewhere on the
+// live site:
+// - name/url/logo: same values already used in every destination page's
+//   BlogPosting JSON-LD.
+// - description/slogan: the approved brand description and brand
+//   message for this update.
+// - sameAs: the same Instagram/Pinterest URLs already used by the
+//   footer on every page (lib/social-links.ts) -- these are the brand's
+//   own profiles, not attributed to the Person below.
+// - email: the same info@metkish.com address already shown as a mailto
+//   link in the footer of every page.
+//
+// @id values are stable, dereferenceable-looking fragment identifiers
+// anchored on the canonical homepage URL (#organization, #website,
+// #metka-kuzmic) so every page's JSON-LD that needs to reference one of
+// these three entities (Organization, WebSite, Person) can point at it
+// by @id instead of re-declaring it, avoiding duplicate/conflicting
+// entity data across pages.
+//
+// No datePublished/dateModified are included here -- verified publication
+// dates are a separate, still-open piece of work (see the GEO follow-up
+// report) and are deliberately not guessed at.
+const ORGANIZATION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://www.metkish.com/#organization',
+  name: 'Metkish',
+  url: 'https://www.metkish.com',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://www.metkish.com/metkish-logo.png',
+  },
+  description:
+    'Independent travel, actual costs, practical planning and honest insights from firsthand experience.',
+  slogan: 'Real travel. Real experiences. Comfort first.',
+  email: 'info@metkish.com',
+  sameAs: [INSTAGRAM_URL, PINTEREST_URL],
+  founder: { '@id': 'https://www.metkish.com/#metka-kuzmic', name: 'Metka Kuzmič' },
+};
+
+const WEBSITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://www.metkish.com/#website',
+  name: 'Metkish',
+  url: 'https://www.metkish.com',
+  description:
+    'Independent travel, actual costs, practical planning and honest insights from firsthand experience.',
+  publisher: { '@id': 'https://www.metkish.com/#organization' },
+};
+
+// Person entity for Metka Kuzmič, the founder and author of Metkish.
+// Only verified, already-approved facts: name, founder/author role, her
+// About page as her bio URL, and a worksFor link to the Organization
+// above. Deliberately no social-profile sameAs, no professional
+// credentials, no "travel agency"/"professional planner" framing, and no
+// qualifications of any kind -- none of that has been verified, and the
+// approved brand positioning explicitly rules out describing Metkish as
+// a travel agency or the founder as a professional trip organiser.
+const PERSON_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://www.metkish.com/#metka-kuzmic',
+  name: 'Metka Kuzmič',
+  url: 'https://www.metkish.com/about',
+  jobTitle: 'Founder',
+  description: 'Founder and author of Metkish, an independent travel website.',
+  worksFor: { '@id': 'https://www.metkish.com/#organization' },
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -131,6 +213,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`h-full antialiased scroll-smooth ${poppins.variable} ${fredoka.variable} ${playfair.variable} ${caveat.variable}`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         {children}
         <Analytics />
       </body>
