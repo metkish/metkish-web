@@ -208,7 +208,7 @@ export default function AboutPage() {
                 'We used to plan almost every day of a trip because we wanted to make the most of our time.',
                 'Eventually, we realised we were sometimes making ourselves tired and grumpy instead.',
                 'So I still plan. A lot. But the plan is now a framework, not a schedule.',
-                "We leave room for slow mornings, tired days, spontaneous changes and simply deciding that we'd rather stay by the pool.",
+                "We leave room for slow mornings, tired days, spontaneous changes and simply deciding that we'd rather stay by the hotel pool.",
                 "I research before we leave so that once we're there, we can decide what we actually feel like doing.",
               ]}
             />
@@ -234,7 +234,7 @@ export default function AboutPage() {
                 'When we landed in the Seychelles with two small children and our luggage, we planned to take the local bus from the airport to the port. Online, it sounded simple.',
                 'In reality, the bus was so crowded that getting ourselves inside would have been difficult enough, never mind the children and our luggage.',
                 "Technically, the information we'd found was correct. Practically, it wasn't right for us.",
-                'Today, AI makes finding ideas and planning easier than ever, and I use it too — including while creating this website. But I still check current information, compare options and do my own research.',
+                'Today, AI makes finding travel ideas and planning trips easier than ever, and I use it too. But I still check current information, compare options and do my own research.',
               ]}
             />
           </div>
